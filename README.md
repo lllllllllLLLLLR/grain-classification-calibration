@@ -1,52 +1,32 @@
-# Grain Classification Challenge — CNN & Phase-1 Submission
+# Grain variety classification from RGB images
 
-Code and results for the M1 *Creation of an AI Challenge* course. The
-practical project was a Phase-1 grain-variety classification challenge on
-RGB image data.
+Which model best identifies grain varieties from RGB images, and how closely do its confidence scores match its accuracy? We compared six architectures over ten training epochs using AdamW and cosine annealing.
 
-## Highlights
+**ConvNeXt achieved the highest validation accuracy (88.9%) and macro-F1 (0.884).** EfficientNetV2 finished 1.6 percentage points behind on accuracy but had the lowest expected calibration error (0.038). That makes it worth evaluating alongside ConvNeXt if predictions below a confidence threshold go to manual review.
 
-- `rsult-last.ipynb` — end-to-end results notebook (CNN training curves,
-  confusion matrices, per-class metrics).
-- `grain-challenge/` — group Phase-1 submission: data loading
-  (`src/read_grain_rgb_data.ipynb`), dataset download script, and the
-  project report (`grain-challenge/report/AI_Creation_Challenge _raport.pdf`).
-- The group explored CNN baselines, spectral pooling and (as later
-  reference) DARTS-style neural architecture search; reference papers and
-  lecture slides are intentionally not tracked.
+## Validation results at epoch 10
 
-## Quick start
+| Model | Accuracy | Macro-F1 | Calibration error ↓ |
+|---|---:|---:|---:|
+| ConvNeXt | 88.9% | 0.884 | 0.047 |
+| EfficientNetV2 | 87.3% | 0.868 | 0.038 |
+| ViT_RGB | 87.2% | 0.868 | 0.066 |
+| Swin_Transformer | 87.1% | 0.866 | 0.052 |
+| ResNet_Spectral | 85.9% | 0.853 | 0.045 |
+| APSNet_V2 | 85.3% | 0.847 | 0.052 |
 
-```bash
-python -m venv .venv && source .venv/bin/activate
-pip install -r requirements.txt
-bash grain-challenge/download_dataset.sh   # fetches the grain RGB .npz data
-jupyter lab rsult-last.ipynb
-```
+These figures come from the saved training logs in [the benchmark notebook](rsult-last.ipynb). They describe one validation run. Performance on an independent test set remains unverified.
 
-## Layout
+## Explore the experiments
 
-```
-rsult-last.ipynb                # consolidated results notebook
-grain-challenge/
-├── README.md                   # group submission readme
-├── download_dataset.sh
-├── requirements.txt
-├── src/
-│   ├── README.ipynb
-│   └── read_grain_rgb_data.ipynb
-├── data/
-│   └── Grain-Data-RGB.csv      # small metadata CSV (2.4 MB)
-└── report/
-    ├── AI_Creation_Challenge _raport.pdf
-    └── *.png                   # report figures
-```
+- Inspect the [RGB data loader](grain-challenge/src/read_grain_rgb_data.ipynb) and [sample metadata](grain-challenge/data/Grain-Data-RGB.csv).
+- Open [the benchmark](rsult-last.ipynb) to compare learning curves, confusion matrices and per-class errors.
+- See the [team report](grain-challenge/report/AI_Creation_Challenge%20_raport.pdf) for the original challenge design.
 
-## Notes
+## Run locally
 
-- Group coursework for the M1 AI Challenge class.
-- Lecture slides (Lecture 1 / Lecture 2 PDFs) and the SOTA reading folders
-  (`SOTA on Algorithms/`, `Sota/`, `2:27Sota/`) are excluded — they are
-  reference papers, not code.
-- The full grain image dataset (`.npz` files) is downloaded via
-  `download_dataset.sh` and is not versioned.
+Use a fresh Python environment. Install the dependencies with `python -m pip install -r requirements.txt`. Set `DATASET_URL` to an authorized ZIP download link or put `Grain-Data-RGB.zip` in `./data/`. Review the [dataset script](grain-challenge/download_dataset.sh) and run it with `bash grain-challenge/download_dataset.sh "$DATASET_URL"` to obtain the image files.
+
+Open `rsult-last.ipynb` in Jupyter. If you already downloaded the data, skip the Colab download cells. Set `DATA_DIR` to the extracted image directory before creating the datasets. The saved path points to a Colab runtime. Full local reproduction is still pending.
+
+**Repository snapshot** · October 2026

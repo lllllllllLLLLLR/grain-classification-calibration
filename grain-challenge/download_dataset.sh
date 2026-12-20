@@ -31,7 +31,7 @@ print_error() {
 }
 
 # Check if wget is installed
-if ! command -v wget &> /dev/null; then
+if [ -n "$DATASET_URL" ] && ! command -v wget &> /dev/null; then
     print_error "wget is not installed. Please install it first."
     echo "On macOS: brew install wget"
     echo "On Ubuntu/Debian: sudo apt-get install wget"
@@ -50,11 +50,11 @@ fi
 mkdir -p "$DATA_DIR"
 cd "$DATA_DIR"
 
-ZIP_PATH="$DATA_DIR/$ZIP_FILE"
-EXTRACT_PATH="$DATA_DIR/$OUTPUT_DIR"
+ZIP_PATH="$PWD/$ZIP_FILE"
+EXTRACT_PATH="$PWD/$OUTPUT_DIR"
 
 # Check if dataset already exists
-if [ -d "$EXTRACT_PATH" ] && [ "$(ls -A $EXTRACT_PATH)" ]; then
+if [ -d "$EXTRACT_PATH" ] && [ "$(ls -A "$EXTRACT_PATH")" ]; then
     print_warn "Dataset directory $EXTRACT_PATH already exists."
     read -p "Do you want to overwrite it? (y/N): " -n 1 -r
     echo
@@ -67,7 +67,7 @@ fi
 
 # Download dataset if URL is provided
 if [ -n "$DATASET_URL" ]; then
-    print_info "Downloading dataset from: $DATASET_URL"
+    print_info "Downloading dataset"
     wget --progress=bar:force -O "$ZIP_FILE" "$DATASET_URL" || {
         print_error "Download failed!"
         exit 1
@@ -92,7 +92,7 @@ fi
 # Extract the zip file
 if [ -f "$ZIP_FILE" ]; then
     print_info "Extracting $ZIP_FILE to $OUTPUT_DIR..."
-    unzip -q "$ZIP_FILE" -d "$OUTPUT_DIR" || {
+    unzip -qo "$ZIP_FILE" -d "$OUTPUT_DIR" || {
         print_error "Extraction failed!"
         exit 1
     }

@@ -27,6 +27,8 @@ These figures come from the saved training logs in [the benchmark notebook](rsul
 
 Use a fresh Python environment. Install the dependencies with `python -m pip install -r requirements.txt`. Set `DATASET_URL` to an authorized ZIP download link or put `Grain-Data-RGB.zip` in `./data/`. Review the [dataset script](grain-challenge/download_dataset.sh) and run it with `bash grain-challenge/download_dataset.sh "$DATASET_URL"` to obtain the image files.
 
-Open `rsult-last.ipynb` in Jupyter. If you already downloaded the data, skip the Colab download cells. Set `DATA_DIR` to the extracted image directory before creating the datasets. The saved path points to a Colab runtime. Full local reproduction is still pending.
+Start Jupyter in the repository root and open [the notebook](rsult-last.ipynb). The loader accepts both flat and nested `data/Grain-Data-RGB` archives. To reuse an existing extraction, set `GRAIN_DATA_DIR` to the directory containing the NPZ files before launching Jupyter.
+
+The saved results use the original file order. The local loader sorts filenames for deterministic input, which can change the split. Full retraining is pending.
 
 **Repository snapshot** · October 2026

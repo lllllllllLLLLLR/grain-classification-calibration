@@ -4,6 +4,12 @@ Which model best identifies grain varieties from RGB images, and how closely do 
 
 **ConvNeXt achieved the highest validation accuracy (88.9%) and macro-F1 (0.884).** EfficientNetV2 finished 1.6 percentage points behind on accuracy but had the lowest expected calibration error (0.038). That makes it worth evaluating alongside ConvNeXt if predictions below a confidence threshold go to manual review.
 
+## Audit the inventory without the images
+
+Run `python3 audit_metadata.py --remote` to stream the [metadata](grain-challenge/data/Grain-Data-RGB.csv) from a pinned GitHub commit. Omit `--remote` for the checkout copy. Both paths use the Python standard library. The inventory contains **26,882 unique grain IDs**, eight varieties and two acquisition years (13,611 in 2020 and 13,271 in 2021).
+
+The CSV contains filenames and labels only. The original image archive could not be verified at its old hosting address. Training below requires an authorized copy of the NPZ files. The audit checks inventory integrity and cannot confirm the training split.
+
 ## Validation results at epoch 10
 
 | Model | Accuracy | Macro-F1 | Calibration error ↓ |

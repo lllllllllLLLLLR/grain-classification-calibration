@@ -7,7 +7,7 @@ from pathlib import Path
 from urllib.request import urlopen
 
 RELATIVE = "grain-challenge/data/Grain-Data-RGB.csv"
-REMOTE = ("https://raw.githubusercontent.com/lllllllllLLLLLR/grain-classification-challenge/"
+REMOTE = ("https://raw.githubusercontent.com/lllllllllLLLLLR/grain-classification-calibration/"
           "97b793b4bd29f27d87831dc014a27590b27cccba/" + RELATIVE)
 
 

@@ -1,8 +1,20 @@
-# Grain variety classification from RGB images
+# Grain Classification and Confidence Calibration
 
 Which model best identifies grain varieties from RGB images, and how closely do its confidence scores match its accuracy? We compared six architectures over ten training epochs using AdamW and cosine annealing.
 
 **ConvNeXt achieved the highest validation accuracy (88.9%) and macro-F1 (0.884).** EfficientNetV2 finished 1.6 percentage points behind on accuracy but had the lowest expected calibration error (0.038). That makes it worth evaluating alongside ConvNeXt if predictions below a confidence threshold go to manual review.
+
+[Explore the model comparison](rsult-last.ipynb) · [Project index](https://github.com/lllllllllLLLLLR/lllllllllLLLLLR#projects-by-research-area) · Feb 2026 source files · GitHub, Oct 2026
+
+![Six architectures compared across classification and calibration metrics. The heatmap uses normalized scores.](docs/figures/calibration.png)
+
+_Six architectures compared across classification and calibration metrics. The heatmap uses normalized scores._ [Notebook · cell 53](rsult-last.ipynb)
+
+## What to check
+
+Average calibration error can hide mistakes near a review threshold. Compare error rates at the same fraction of images sent for review before choosing a model.
+
+Run the metadata check below before working with the original images. The reported metrics come from archived training runs.
 
 ## Audit the inventory without the images
 
